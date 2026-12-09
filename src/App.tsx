@@ -6,15 +6,48 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+import { useState } from 'react';
+
+import { SearchBar } from './components/SearchBar';
+import { CurrentWeather } from './components/CurrentWeather';
+import { SavedLocations } from './components/SavedLocations';
+
+type Units = 'metric' | 'imperial';
+
+interface SearchData {
+  city: string;
+  units: Units;
+}
+
+function App() {
+  const [lastSearch, setLastSearch] = useState<SearchData | null>(null);
+
+  function handleSearch(data: SearchData) {
+    setLastSearch(data);
+  }
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <header>
+        <h1>Weather Dashboard</h1>
+      </header>
+
+      <SearchBar onSearch={handleSearch} />
+
+      <div className="results">
+        <h2>Results</h2>
+
+        {lastSearch && (
+          <p aria-live="polite">
+            Search submitted: {lastSearch.city}, {lastSearch.units}
+          </p>
+        )}
+
+        <CurrentWeather />
+        <SavedLocations />
+      </div>
     </main>
   );
 }
+
+export { App };

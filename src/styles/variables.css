@@ -1,0 +1,20 @@
+:root {
+  --color-text: #222222;
+  --color-text-secondary: #666666;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: #dcdcdc;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --font-family-base: 'Inter', sans-serif;
+  --font-size-base: 16px;
+  --font-size-heading: 24px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --container-width: 1000px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
