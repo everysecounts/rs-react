@@ -1,0 +1,22 @@
+.dashboard {
+  width: min(calc(100% - 32px), var(--container-width));
+  margin-inline: auto;
+  padding-block: var(--spacing-xl);
+}
+
+.header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.title {
+  text-align: center;
+}
+
+.results {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.resultsTitle {
+  padding-left: var(--spacing-lg);
+}

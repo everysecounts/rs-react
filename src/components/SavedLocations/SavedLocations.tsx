@@ -1,8 +1,11 @@
+import styles from './SavedLocations.module.css';
+
 function SavedLocations() {
   return (
-    <section>
-      <h2>Saved Locations</h2>
-      <p>Your saved locations will appear here.</p>
+    <section className={styles.container}>
+      <h2 className={styles.title}>Saved Locations</h2>
+
+      <p className={styles.empty}>Your saved locations will appear here.</p>
     </section>
   );
 }

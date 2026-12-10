@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
+
+import { CityInput } from './CityInput';
+import { UnitsSelect } from './UnitsSelect';
 import styles from './SearchBar.module.css';
 
-type Units = 'metric' | 'imperial';
+import type { SearchData, Units } from '../../types/weather';
 
 interface SearchBarProps {
-  onSearch: (data: { city: string; units: Units }) => void;
+  onSearch: (data: SearchData) => void;
 }
 
 function SearchBar({ onSearch }: SearchBarProps) {
@@ -15,40 +18,20 @@ function SearchBar({ onSearch }: SearchBarProps) {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!city.trim()) return;
+    const trimmedCity = city.trim();
 
-    onSearch({ city: city.trim(), units });
+    if (trimmedCity) {
+      onSearch({ city: trimmedCity, units });
+    }
   }
 
   return (
-    <section>
+    <section className={styles.container}>
       <h2 className={styles.title}>Search</h2>
 
       <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={styles.field}>
-          <label htmlFor="city">City</label>
-          <input
-            id="city"
-            name="city"
-            type="text"
-            placeholder="Enter city name"
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="units">Units</label>
-          <select
-            id="units"
-            name="units"
-            value={units}
-            onChange={(event) => setUnits(event.target.value as 'metric' | 'imperial')}
-          >
-            <option value="metric">Metric (°C)</option>
-            <option value="imperial">Imperial (°F)</option>
-          </select>
-        </div>
+        <CityInput city={city} onCityChange={setCity} />
+        <UnitsSelect units={units} onUnitsChange={setUnits} />
 
         <button className={styles.button} type="submit">
           Search

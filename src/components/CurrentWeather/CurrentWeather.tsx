@@ -1,8 +1,38 @@
-function CurrentWeather() {
+import styles from './CurrentWeather.module.css';
+
+import type { WeatherState } from '../../types/weather';
+
+interface CurrentWeatherProps {
+  state: WeatherState;
+}
+
+function CurrentWeather({ state }: CurrentWeatherProps) {
   return (
-    <section>
-      <h2>Current Weather</h2>
-      <p>Weather information will appear here.</p>
+    <section className={styles.container} aria-live="polite">
+      <h2 className={styles.title}>Current Weather</h2>
+
+      {state.status === 'idle' && <p>Search for a city to see current weather.</p>}
+
+      {state.status === 'loading' && <output>Loading weather for {state.city}...</output>}
+
+      {state.status === 'error' && <p role="alert">{state.message}</p>}
+
+      {state.status === 'success' && (
+        <div>
+          <h3>{state.data.city}</h3>
+
+          <p>
+            Temperature:{' '}
+            {(state.data.units === 'metric'
+              ? state.data.tempC
+              : (state.data.tempC * 9) / 5 + 32
+            ).toFixed(1)}
+            {state.data.units === 'metric' ? ' °C' : ' °F'}
+          </p>
+
+          <p>Weather code: {state.data.code}</p>
+        </div>
+      )}
     </section>
   );
 }
