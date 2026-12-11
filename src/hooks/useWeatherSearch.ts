@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { geocodeCity } from '../services/geocoding';
-import { NetworkError } from '../services/fetchWithNetworkError';
+import { getErrorMessage } from '../services/getErrorMessage';
 import { fetchCurrentWeather } from '../services/weather';
 
 import type { SearchData, WeatherData, WeatherState } from '../types/weather';
@@ -9,18 +9,6 @@ import type { SearchData, WeatherData, WeatherState } from '../types/weather';
 interface SearchResult {
   search: SearchData;
   state: WeatherState;
-}
-
-function getErrorMessage(error: unknown): string {
-  if (error instanceof NetworkError) {
-    return error.message;
-  }
-
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return 'Something went wrong. Please try again.';
 }
 
 async function loadWeather(search: SearchData, signal: AbortSignal): Promise<WeatherData> {

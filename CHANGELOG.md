@@ -18,3 +18,11 @@
 - **Status:** Unresolved — not the student's call — отдельное решение о стратегии обработки ошибок и защите от устаревших ответов не принималось.
 - **TODO:** Покрыть API-функции и custom hook тестами в рамках Feature 8.
 - **Skills used:** `/log-decision`
+
+## 2026-12-11 — Feature 4: saved locations
+
+- **Did:** Реализованы коллекция `SavedLocation`, reducer для добавления, удаления и refetch, индивидуальные статусы локаций и отображение списка.
+- **Options considered:** `useState` и `useReducer` для управления коллекцией и независимыми состояниями элементов.
+- **Decision & justification:** Выбран `useReducer`, потому что он централизованно управляет коллекцией и actions, делает обновления предсказуемыми и упрощает контроль независимых статусов загрузки каждой локации.
+- **TODO:** Покрыть reducer и компоненты тестами в рамках Feature 8.
+- **Skills used:** `/log-decision`

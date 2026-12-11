@@ -20,3 +20,89 @@
   color: var(--color-text-secondary);
   font-size: 14px;
 }
+
+.list {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.details {
+  display: grid;
+  gap: var(--spacing-xs);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.units,
+.code,
+.status {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.temperature {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.code,
+.status {
+  margin: 0;
+}
+
+.error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.refreshButton,
+.removeButton {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.refreshButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.removeButton {
+  color: #b42318;
+}

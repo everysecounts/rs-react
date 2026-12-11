@@ -1,4 +1,5 @@
 export type Units = 'metric' | 'imperial';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export interface SearchData {
   city: string;
@@ -22,6 +23,17 @@ export interface WeatherData extends WeatherObservation {
   latitude: number;
   longitude: number;
   units: Units;
+}
+
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather?: WeatherObservation;
+  status: Status;
+  error?: string;
 }
 
 export type WeatherState =
