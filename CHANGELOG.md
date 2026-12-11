@@ -26,3 +26,11 @@
 - **Decision & justification:** Выбран `useReducer`, потому что он централизованно управляет коллекцией и actions, делает обновления предсказуемыми и упрощает контроль независимых статусов загрузки каждой локации.
 - **TODO:** Покрыть reducer и компоненты тестами в рамках Feature 8.
 - **Skills used:** `/log-decision`
+
+## 2026-12-11 — Feature 5: localStorage persistence
+
+- **Did:** Реализованы `useLocalStorage` с операциями чтения и записи, восстановление списка через lazy initializer `useReducer`, сохранение изменений через `useEffect` и проверка данных с помощью `isSavedLocations`.
+- **Options considered:** Hook, который возвращает значение и setter; hook с операциями чтения и записи; hook, который полностью владеет состоянием коллекции.
+- **Decision & justification:** `useReducer` остаётся единственным источником состояния, а `useLocalStorage` предоставляет только операции чтения и записи, чтобы разделить управление состоянием и браузерное хранение.
+- **TODO:** Покрыть `useLocalStorage`, validator и сценарии восстановления и сохранения списка тестами в рамках Feature 8.
+- **Skills used:** `/log-decision`, `/review`

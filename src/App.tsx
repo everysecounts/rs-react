@@ -1,15 +1,30 @@
-import { useReducer, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 
 import { Dashboard } from './components/Dashboard';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { createSavedLocation } from './services/createSavedLocation';
 import { savedLocationsReducer } from './reducers/savedLocations';
+import { isSavedLocations } from './services/isSavedLocations';
 
-import type { SavedLocation, SearchData } from './types/weather';
+import type { SearchData } from './types/weather';
 
 function App() {
+  const { read, write } = useLocalStorage('saved-locations', isSavedLocations);
+
   const [lastSearch, setLastSearch] = useState<SearchData | null>(null);
-  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+
+  const [savedLocations, dispatch] = useReducer(
+    savedLocationsReducer,
+    read,
+    (readSavedLocations) => readSavedLocations() ?? [],
+  );
+
   const weatherState = useWeatherSearch(lastSearch);
+
+  useEffect(() => {
+    write(savedLocations);
+  }, [savedLocations, write]);
 
   function handleSearch(data: SearchData) {
     setLastSearch(data);
@@ -20,23 +35,10 @@ function App() {
       return;
     }
 
-    const { data } = weatherState;
-
-    const location: SavedLocation = {
-      id: crypto.randomUUID(),
-      name: data.city,
-      latitude: data.latitude,
-      longitude: data.longitude,
-      units: data.units,
-      weather: {
-        tempC: data.tempC,
-        code: data.code,
-        fetchedAt: data.fetchedAt,
-      },
-      status: 'success',
-    };
-
-    dispatch({ type: 'ADD_LOCATION', payload: location });
+    dispatch({
+      type: 'ADD_LOCATION',
+      payload: createSavedLocation(weatherState.data),
+    });
   }
 
   return (
