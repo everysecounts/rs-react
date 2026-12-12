@@ -39,7 +39,7 @@
 }
 
 .container {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xs);
   padding: var(--spacing-lg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);

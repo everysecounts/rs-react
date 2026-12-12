@@ -1,4 +1,8 @@
+import { useState } from 'react';
+
 import { CurrentWeather } from '../CurrentWeather';
+import { ErrorBoundary } from '../ErrorBoundary';
+import { ErrorTestComponent } from '../ErrorBoundary/ErrorTestComponent';
 import { SavedLocations } from '../SavedLocations';
 import { SearchBar } from '../SearchBar';
 
@@ -16,6 +20,22 @@ interface DashboardProps {
   onSaveLocation: () => void;
 }
 
+function isCurrentWeatherSaved(
+  weatherState: WeatherState,
+  savedLocations: SavedLocation[],
+): boolean {
+  if (weatherState.status !== 'success') {
+    return false;
+  }
+
+  return savedLocations.some(
+    (location) =>
+      location.latitude === weatherState.data.latitude &&
+      location.longitude === weatherState.data.longitude &&
+      location.units === weatherState.data.units,
+  );
+}
+
 function Dashboard({
   weatherState,
   savedLocations,
@@ -23,6 +43,8 @@ function Dashboard({
   onSearch,
   onSaveLocation,
 }: DashboardProps) {
+  const [shouldThrow, setShouldThrow] = useState(false);
+
   return (
     <main className={styles.dashboard}>
       <header className={styles.header}>
@@ -31,25 +53,29 @@ function Dashboard({
 
       <SearchBar onSearch={onSearch} />
 
-      <div className={styles.results}>
-        <h2 className={styles.resultsTitle}>Results</h2>
+      <button
+        className={styles.errorTriggerButton}
+        type="button"
+        onClick={() => setShouldThrow(true)}
+      >
+        Test Error Boundary
+      </button>
 
-        <CurrentWeather
-          state={weatherState}
-          onSave={onSaveLocation}
-          isSaved={
-            weatherState.status === 'success' &&
-            savedLocations.some(
-              (location) =>
-                location.latitude === weatherState.data.latitude &&
-                location.longitude === weatherState.data.longitude &&
-                location.units === weatherState.data.units,
-            )
-          }
-        />
+      <ErrorBoundary onReset={() => setShouldThrow(false)}>
+        <div className={styles.results}>
+          <ErrorTestComponent shouldThrow={shouldThrow} />
 
-        <SavedLocations locations={savedLocations} dispatch={dispatch} />
-      </div>
+          <h2 className={styles.resultsTitle}>Results</h2>
+
+          <CurrentWeather
+            state={weatherState}
+            onSave={onSaveLocation}
+            isSaved={isCurrentWeatherSaved(weatherState, savedLocations)}
+          />
+
+          <SavedLocations locations={savedLocations} dispatch={dispatch} />
+        </div>
+      </ErrorBoundary>
     </main>
   );
 }

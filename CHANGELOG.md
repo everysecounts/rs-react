@@ -34,3 +34,22 @@
 - **Decision & justification:** `useReducer` остаётся единственным источником состояния, а `useLocalStorage` предоставляет только операции чтения и записи, чтобы разделить управление состоянием и браузерное хранение.
 - **TODO:** Покрыть `useLocalStorage`, validator и сценарии восстановления и сохранения списка тестами в рамках Feature 8.
 - **Skills used:** `/log-decision`, `/review`
+
+## 2026-12-12 — Feature 3: уточнение обработки ошибок
+
+- **Did:** Уточнена стратегия обработки ошибок и защиты от устаревших запросов.
+- **Decision & justification:** Ошибки API обрабатываются через `try/catch` и состояние `error`, устаревшие запросы отменяются через `AbortController` с проверкой `signal.aborted`, а ошибки рендеринга обрабатываются отдельным `ErrorBoundary`.
+- **TODO:** Покрыть эти сценарии тестами в рамках Feature 8.
+
+## 2026-12-12 — Feature 6: effect cleanup
+
+- **Did:** Поиск погоды и индивидуальный refetch локаций выполняются через `useEffect`; cleanup отменяет запросы, а устаревшие ответы не обновляют состояние.
+- **Decision & justification:** Для защиты от устаревших запросов используются `AbortController` и проверка `signal.aborted`, чтобы отменённый ответ не изменял состояние.
+- **TODO:** Покрыть сценарии cleanup и устаревших ответов тестами в рамках Feature 8.
+
+## 2026-12-12 — Feature 7: размещение Error Boundary
+
+- **Did:** Подтверждено размещение `ErrorBoundary` вокруг Results area.
+- **Options considered:** Boundary вокруг всего Dashboard; Boundary только вокруг Results area; отдельные Boundary для `CurrentWeather` и `SavedLocations`.
+- **Decision & justification:** Выбрано размещение вокруг Results area, потому что при ошибке отображения результатов поиск должен оставаться доступным, а отдельные Boundary для `CurrentWeather` и `SavedLocations` пока избыточны.
+- **TODO:** Покрыть выбранное размещение и recovery тестами в рамках Feature 8.
