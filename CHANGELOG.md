@@ -53,3 +53,17 @@
 - **Options considered:** Boundary вокруг всего Dashboard; Boundary только вокруг Results area; отдельные Boundary для `CurrentWeather` и `SavedLocations`.
 - **Decision & justification:** Выбрано размещение вокруг Results area, потому что при ошибке отображения результатов поиск должен оставаться доступным, а отдельные Boundary для `CurrentWeather` и `SavedLocations` пока избыточны.
 - **TODO:** Покрыть выбранное размещение и recovery тестами в рамках Feature 8.
+
+## 2026-12-12 — Feature 8: testing strategy
+
+- **Did:** Определён scope тестирования компонентов, reducer, custom hooks и сетевых функций, включая `SavedLocations`, `SavedLocationItem`, `useSavedLocationRefresh`, `isSavedLocations`, `fetchWithNetworkError`, отмену запросов и защиту от устаревших ответов.
+- **Options considered:** `vi.spyOn(globalThis, 'fetch')` и MSW для мокирования сетевых запросов.
+- **Decision & justification:** Выбран `vi.spyOn(globalThis, 'fetch')`, потому что он не требует дополнительной инфраструктуры и позволяет полностью контролировать сетевые ответы.
+- **TODO:** Начать с небольшой группы поведенческих тестов и затем расширить покрытие до требований Feature 8.
+
+## 2026-12-12 — Feature 8: unit tests
+
+- **Did:** Feature 8 завершена: добавлены тесты в 15 файлах, все 90 тестов проходят, покрытие превышает требования задания.
+- **Decision & justification:** Новых архитектурных решений не принималось; использованы ранее зафиксированные scope тестирования и `vi.spyOn(globalThis, 'fetch')` для мокирования сети.
+- **TODO:** Выполнить финальные `lint`, `format`, `build`, `test` и `coverage`, проверить приложение, выполнить deployment и подготовить PR.
+- **Skills used:** `/review`, `/test-ideas`, `/log-decision`
