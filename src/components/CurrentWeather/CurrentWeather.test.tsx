@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { CurrentWeather } from './CurrentWeather';
 
+import { formatUpdatedAt } from '../../services/formatUpdatedAt';
+
 import type { WeatherData, WeatherState } from '../../types/weather';
 
 const weatherData: WeatherData = {
@@ -56,6 +58,9 @@ describe('CurrentWeather — weather display', () => {
     expect(screen.getByRole('heading', { name: 'London' })).toBeInTheDocument();
     expect(screen.getByText(/20\.0 °C/u)).toBeInTheDocument();
     expect(screen.getByText('Mainly clear')).toBeInTheDocument();
+    expect(
+      screen.getByText(`Updated at ${formatUpdatedAt(weatherData.fetchedAt)}`),
+    ).toBeInTheDocument();
   });
 
   it('converts Celsius to Fahrenheit for imperial display', () => {

@@ -1,5 +1,6 @@
 import styles from './CurrentWeather.module.css';
 
+import { formatUpdatedAt } from '../../services/formatUpdatedAt';
 import { getWeatherDescription } from '../../services/weatherCodes';
 import type { WeatherState } from '../../types/weather';
 
@@ -35,6 +36,7 @@ function CurrentWeather({ state, onSave, isSaved }: CurrentWeatherProps) {
             </p>
 
             <p>{getWeatherDescription(state.data.code)}</p>
+            <p>Updated at {formatUpdatedAt(state.data.fetchedAt)}</p>
           </div>
 
           <button className={styles.saveButton} type="button" onClick={onSave} disabled={isSaved}>

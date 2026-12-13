@@ -1,5 +1,6 @@
 import { useSavedLocationRefresh } from './useSavedLocationRefresh';
 
+import { formatUpdatedAt } from '../../services/formatUpdatedAt';
 import { getWeatherDescription } from '../../services/weatherCodes';
 import type { SavedLocation } from '../../types/weather';
 import type { Dispatch } from 'react';
@@ -19,6 +20,42 @@ interface SavedLocationDetailsProps {
 interface SavedLocationActionsProps {
   location: SavedLocation;
   dispatch: Dispatch<SavedLocationsAction>;
+}
+
+interface SavedLocationStatusProps {
+  location: SavedLocation;
+}
+
+function SavedLocationStatus({ location }: SavedLocationStatusProps) {
+  if (location.status === 'loading') {
+    return (
+      <p className={styles.status}>
+        <output>Updating weather…</output>
+      </p>
+    );
+  }
+
+  if (location.status === 'idle') {
+    return <p className={styles.status}>Not updated yet</p>;
+  }
+
+  if (location.status === 'success' && location.weather) {
+    return (
+      <p className={styles.status}>Updated at {formatUpdatedAt(location.weather.fetchedAt)}</p>
+    );
+  }
+
+  if (location.status === 'error') {
+    return (
+      <p className={styles.status}>
+        {location.weather
+          ? `Last successful update at ${formatUpdatedAt(location.weather.fetchedAt)}`
+          : 'Update failed'}
+      </p>
+    );
+  }
+
+  return null;
 }
 
 function SavedLocationDetails({ location }: SavedLocationDetailsProps) {
@@ -45,12 +82,7 @@ function SavedLocationDetails({ location }: SavedLocationDetailsProps) {
         <p className={styles.code}>{getWeatherDescription(location.weather.code)}</p>
       )}
 
-      <p className={styles.status}>
-        {location.status === 'idle' && 'Not updated yet'}
-        {location.status === 'loading' && <output>Updating weather…</output>}
-        {location.status === 'success' && 'Weather is up to date'}
-        {location.status === 'error' && 'Update failed'}
-      </p>
+      <SavedLocationStatus location={location} />
 
       {location.error && (
         <p className={styles.error} role="alert">

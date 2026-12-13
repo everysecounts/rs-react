@@ -1,5 +1,5 @@
 .dashboard {
-  width: min(calc(100% - 32px), var(--container-width));
+  width: min(calc(100% - var(--spacing-xl)), var(--container-width));
   margin-inline: auto;
   padding-block: var(--spacing-xl);
 }
@@ -9,6 +9,11 @@
 }
 
 .title {
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
   text-align: center;
 }
 
@@ -18,18 +23,62 @@
 }
 
 .resultsTitle {
-  padding-left: var(--spacing-lg);
+  padding-inline: var(--spacing-lg);
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
 }
 
 .errorTriggerButton {
   display: block;
   width: fit-content;
-  min-height: 36px;
-  margin: 0 0 0 auto;
-  padding: 6px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-text);
-  margin-bottom: var(--spacing-lg);
+  min-height: var(--control-height);
+  margin: 0 0 var(--spacing-lg) auto;
+  padding: var(--control-padding-y) var(--control-padding-x);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-card);
+  transition:
+    color var(--transition-ui),
+    border-color var(--transition-ui),
+    background-color var(--transition-ui),
+    box-shadow var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .errorTriggerButton:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface);
+    color: var(--color-primary-hover);
+    box-shadow: var(--shadow-control-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.errorTriggerButton:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 520px) {
+  .dashboard {
+    width: calc(100% - var(--spacing-lg));
+    padding-block: var(--spacing-lg);
+  }
+
+  .resultsTitle {
+    padding-inline: var(--spacing-md);
+    font-size: var(--font-size-lg);
+  }
+
+  .errorTriggerButton {
+    min-height: 40px;
+    margin-bottom: var(--spacing-md);
+  }
 }

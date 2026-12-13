@@ -6,11 +6,24 @@
   padding: 0;
 }
 
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-background);
+}
+
 body {
+  min-width: 320px;
+  min-height: 100dvh;
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
   color: var(--color-text);
-  background: var(--color-background);
+  background:
+    radial-gradient(ellipse at 10% 4%, rgb(133 206 209 / 32%), transparent 32rem),
+    radial-gradient(ellipse at 92% 38%, rgb(190 239 239 / 55%), transparent 34rem),
+    linear-gradient(145deg, #f8fdfd 0%, var(--color-background) 55%, #f7fcfc 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -21,4 +34,26 @@ select {
 
 button {
   cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  color: var(--color-text);
+  background: var(--color-aqua);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
 }

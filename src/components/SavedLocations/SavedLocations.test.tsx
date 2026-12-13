@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { SavedLocations } from './SavedLocations';
 
+import { formatUpdatedAt } from '../../services/formatUpdatedAt';
+
 import type { SavedLocation } from '../../types/weather';
 import type { SavedLocationsAction } from '../../reducers/savedLocations';
 
@@ -53,6 +55,7 @@ describe('SavedLocations — rendering', () => {
     expect(screen.getByText(/18\.0 °C/u)).toBeInTheDocument();
     expect(screen.getByText(/64\.4 °F/u)).toBeInTheDocument();
     expect(screen.getAllByText('Overcast')).toHaveLength(2);
+    expect(screen.getAllByText(`Updated at ${formatUpdatedAt(1000)}`)).toHaveLength(2);
   });
 
   it('displays an individual location error', () => {
