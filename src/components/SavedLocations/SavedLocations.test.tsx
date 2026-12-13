@@ -52,7 +52,7 @@ describe('SavedLocations — rendering', () => {
 
     expect(screen.getByText(/18\.0 °C/u)).toBeInTheDocument();
     expect(screen.getByText(/64\.4 °F/u)).toBeInTheDocument();
-    expect(screen.getAllByText(/weather code: 3/iu)).toHaveLength(2);
+    expect(screen.getAllByText('Overcast')).toHaveLength(2);
   });
 
   it('displays an individual location error', () => {

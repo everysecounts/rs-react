@@ -1,5 +1,6 @@
 import { useSavedLocationRefresh } from './useSavedLocationRefresh';
 
+import { getWeatherDescription } from '../../services/weatherCodes';
 import type { SavedLocation } from '../../types/weather';
 import type { Dispatch } from 'react';
 import type { SavedLocationsAction } from '../../reducers/savedLocations';
@@ -40,7 +41,9 @@ function SavedLocationDetails({ location }: SavedLocationDetailsProps) {
         </p>
       )}
 
-      {location.weather && <p className={styles.code}>Weather code: {location.weather.code}</p>}
+      {location.weather && (
+        <p className={styles.code}>{getWeatherDescription(location.weather.code)}</p>
+      )}
 
       <p className={styles.status}>
         {location.status === 'idle' && 'Not updated yet'}

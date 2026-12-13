@@ -55,7 +55,7 @@ describe('CurrentWeather — weather display', () => {
 
     expect(screen.getByRole('heading', { name: 'London' })).toBeInTheDocument();
     expect(screen.getByText(/20\.0 °C/u)).toBeInTheDocument();
-    expect(screen.getByText(/weather code: 1/iu)).toBeInTheDocument();
+    expect(screen.getByText('Mainly clear')).toBeInTheDocument();
   });
 
   it('converts Celsius to Fahrenheit for imperial display', () => {

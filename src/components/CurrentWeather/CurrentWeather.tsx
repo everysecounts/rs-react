@@ -1,5 +1,6 @@
 import styles from './CurrentWeather.module.css';
 
+import { getWeatherDescription } from '../../services/weatherCodes';
 import type { WeatherState } from '../../types/weather';
 
 interface CurrentWeatherProps {
@@ -33,7 +34,7 @@ function CurrentWeather({ state, onSave, isSaved }: CurrentWeatherProps) {
               {state.data.units === 'metric' ? ' °C' : ' °F'}
             </p>
 
-            <p>Weather code: {state.data.code}</p>
+            <p>{getWeatherDescription(state.data.code)}</p>
           </div>
 
           <button className={styles.saveButton} type="button" onClick={onSave} disabled={isSaved}>
