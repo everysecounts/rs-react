@@ -6,8 +6,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function parseGeocodingResponse(data: unknown): GeocodedCity | null {
-  if (!isRecord(data) || !Array.isArray(data.results)) {
+  if (!isRecord(data)) {
     throw new Error('Invalid response from geocoding service.');
+  }
+
+  if (data.results === undefined) {
+    return null;
+  }
+
+  if (!Array.isArray(data.results)) {
+    throw new TypeError('Invalid response from geocoding service.');
   }
 
   const result: unknown = data.results[0];
@@ -56,7 +64,7 @@ async function geocodeCity(city: string, signal: AbortSignal): Promise<GeocodedC
   const result = parseGeocodingResponse(data);
 
   if (!result) {
-    throw new Error(`City "${city}" was not found.`);
+    throw new Error(`City "${city}" not found. Check the spelling and try again.`);
   }
 
   return result;

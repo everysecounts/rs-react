@@ -101,6 +101,8 @@ describe('App — search errors', () => {
     await user.type(screen.getByRole('textbox', { name: /city/iu }), 'Unknown');
     await user.click(screen.getByRole('button', { name: /^search$/iu }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('City "Unknown" was not found.');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'City "Unknown" not found. Check the spelling and try again.',
+    );
   });
 });

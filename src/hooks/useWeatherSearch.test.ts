@@ -29,7 +29,6 @@ function mockWeatherFetch() {
   return fetchMock;
 }
 
-/** Fetch that stays pending until AbortSignal fires, then rejects — no open handles. */
 function mockAbortableFetch() {
   const signals: AbortSignal[] = [];
 
@@ -111,7 +110,7 @@ it('returns an error when the city is not found', async () => {
 
   expect(result.current).toMatchObject({
     status: 'error',
-    message: 'City "Unknown" was not found.',
+    message: 'City "Unknown" not found. Check the spelling and try again.',
   });
 
   unmount();

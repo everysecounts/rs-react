@@ -31,7 +31,7 @@ it('throws an error when the city is not found', async () => {
   );
 
   await expect(geocodeCity('Unknown', new AbortController().signal)).rejects.toThrow(
-    'City "Unknown" was not found.',
+    'City "Unknown" not found. Check the spelling and try again.',
   );
 });
 
@@ -45,7 +45,7 @@ it('throws an error for an HTTP failure', async () => {
 
 it('rejects an invalid response structure', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-    new Response(JSON.stringify({ invalid: true }), { status: 200 }),
+    new Response(JSON.stringify({ results: 'invalid' }), { status: 200 }),
   );
 
   await expect(geocodeCity('London', new AbortController().signal)).rejects.toThrow(
@@ -82,4 +82,14 @@ it('passes the abort signal to fetch', async () => {
   await geocodeCity('London', controller.signal);
 
   expect(fetchMock.mock.calls[0][1]?.signal).toBe(controller.signal);
+});
+
+it('throws a not-found error when results are missing', async () => {
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response(JSON.stringify({ generationtime_ms: 0.1 }), { status: 200 }),
+  );
+
+  await expect(geocodeCity('Unknown', new AbortController().signal)).rejects.toThrow(
+    'City "Unknown" not found. Check the spelling and try again.',
+  );
 });
