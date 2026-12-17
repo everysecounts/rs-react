@@ -1,0 +1,22 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.container {
+  width: min(100% - 48px, 1440px);
+  margin-inline: auto;
+}
+
+.main {
+  width: 100%;
+  flex: 1;
+  padding-block: 2rem 3rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, 1440px);
+  }
+}
