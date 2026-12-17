@@ -1,0 +1,56 @@
+.fallback {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: var(--border-width) solid var(--color-danger-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.button {
+  min-height: var(--control-height);
+  padding: var(--control-padding-y) var(--control-padding-x);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-control);
+  transition:
+    background-color var(--transition-ui),
+    box-shadow var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-control-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 520px) {
+  .fallback {
+    padding: var(--spacing-md);
+  }
+}
