@@ -1,9 +1,8 @@
 :root {
   color-scheme: dark;
-
   --color-background: #03070a;
   --color-surface: #0e1518;
-  --color-surface-secondary: #203d41;
+  --color-surface-secondary: #173c3b;
   --color-accent: #20c7ae;
   --color-accent-muted: #2c767d;
   --color-text: #d4e1df;

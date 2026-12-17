@@ -7,6 +7,11 @@
   background: var(--color-background);
 }
 
+.page h1 {
+  color: var(--color-text);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -24,12 +29,14 @@
     border-color 0.2s ease;
 }
 
-.button:hover {
-  border-color: var(--color-accent-muted);
-  background: var(--color-accent-muted);
-}
-
 .button:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--color-accent-muted);
+    background: var(--color-accent-muted);
+  }
 }

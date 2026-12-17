@@ -8,7 +8,8 @@ function NotFoundPage() {
       <title>404 - Not Found</title>
 
       <main className={styles.page}>
-        <Link className={styles.button} to="/">
+        <h1>Page not found</h1>
+        <Link className={styles.button} to="/?page=1">
           Return to Home
         </Link>
       </main>

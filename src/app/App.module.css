@@ -12,7 +12,7 @@
 .main {
   width: 100%;
   flex: 1;
-  padding-block: 2rem 3rem;
+  padding-block: clamp(28px, 5vw, 32px);
 }
 
 @media (max-width: 600px) {
