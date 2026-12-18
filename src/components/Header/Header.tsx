@@ -22,13 +22,9 @@ function getPreviousCharactersPage(state: NavigationState): string {
   return '/';
 }
 
-function getCurrentCharactersPage(location: Location, state: NavigationState): string {
-  if (location.pathname === '/') {
+function getCurrentCharactersPage(location: Location): string {
+  if (location.pathname === '/' || location.pathname.startsWith('/character/')) {
     return `${location.pathname}${location.search}${location.hash}`;
-  }
-
-  if (location.pathname.startsWith('/character/') && isInternalPath(state.from)) {
-    return state.from;
   }
 
   return '/';
@@ -42,7 +38,7 @@ function Header() {
   const location = useLocation();
   const navigationState = getNavigationState(location.state);
   const previousCharactersPage = getPreviousCharactersPage(navigationState);
-  const currentCharactersPage = getCurrentCharactersPage(location, navigationState);
+  const currentCharactersPage = getCurrentCharactersPage(location);
 
   return (
     <header className={styles.header}>

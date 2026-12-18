@@ -33,14 +33,7 @@ function CharacterFacts({ character }: { character: Character }) {
 function CharacterDetailsPage() {
   const character = useLoaderData<typeof characterLoader>();
   const location = useLocation();
-  const previousLocation = (location.state as { from?: unknown } | null)?.from;
-
-  const returnTo =
-    typeof previousLocation === 'string' &&
-    previousLocation.startsWith('/') &&
-    !previousLocation.startsWith('//')
-      ? previousLocation
-      : `/${location.search || '?page=1'}`;
+  const returnTo = `/${location.search || '?page=1'}${location.hash}`;
 
   return (
     <article className={styles.detail}>
