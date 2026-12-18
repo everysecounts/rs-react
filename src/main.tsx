@@ -16,7 +16,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 
-import { router } from '@/app/routes/router';
+import { router } from '@/app/routes';
 import '@/shared/styles/fonts.css';
 import '@/shared/styles/variables.css';
 import '@/shared/styles/global.css';

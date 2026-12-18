@@ -113,10 +113,23 @@ async function request<T>(url: string, cacheKey: string, signal?: AbortSignal): 
   return data;
 }
 
-function getCharacters(page: number, signal?: AbortSignal): Promise<CharactersResponse> {
+function getCharacters(
+  page: number,
+  search: string,
+  signal?: AbortSignal,
+): Promise<CharactersResponse> {
   const safePage = Math.max(1, Math.floor(page));
-  const url = `${API_URL}/character?page=${safePage}`;
-  return request<CharactersResponse>(url, `characters-page-${safePage}`, signal);
+  const normalizedSearch = search.trim();
+  const params = new URLSearchParams({ page: String(safePage) });
+
+  if (normalizedSearch) {
+    params.set('name', normalizedSearch);
+  }
+
+  const url = `${API_URL}/character/?${params.toString()}`;
+  const cacheKey = `characters-page-${safePage}-search-${normalizedSearch.toLowerCase()}`;
+
+  return request<CharactersResponse>(url, cacheKey, signal);
 }
 
 function getCharacter(id: number, signal?: AbortSignal): Promise<Character> {

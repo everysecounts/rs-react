@@ -1,12 +1,10 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
-import { App } from '@/app/App';
+import { App } from '@/app';
 import { AboutPage } from '@/pages/about';
-import { CharacterDetailsPage } from '@/pages/character-details';
-import { characterLoader } from '@/pages/character-details/characterLoader';
-import { CharactersPage } from '@/pages/characters';
-import { charactersLoader } from '@/pages/characters/charactersLoader';
+import { CharacterDetailsPage, characterLoader } from '@/pages/character-details';
+import { charactersLoader, CharactersPage } from '@/pages/characters';
 import { NotFoundPage } from '@/pages/not-found';
-import { RouteError } from '@/components/RouteError/RouteError';
+import { RouteError } from '@/components/RouteError';
 
 const routes = [
   {

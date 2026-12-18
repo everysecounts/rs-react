@@ -59,6 +59,14 @@
   gap: clamp(14px, 2vw, 24px);
 }
 
+.empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 32px 16px;
+  color: var(--color-accent);
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .withDetails {
     grid-template-columns: minmax(0, 1fr);

@@ -1,32 +1,11 @@
 import { useLoaderData, useLocation, useNavigate, useNavigation, useOutlet } from 'react-router';
-import type { ReactNode } from 'react';
 import type { charactersLoader } from './charactersLoader';
-import { CharacterCard } from '@/components/CharacterCard/CharacterCard';
-import { LoadingSpinner } from '@/components/LoadingSpinner/LoadingSpinner';
-import { Pagination } from '@/components/Pagination/Pagination';
+import { CharacterSearch } from '@/components/CharacterSearch';
+import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { useMobileScrollLock } from '@/hooks/useMobileScrollLock';
+import { CharacterCatalog } from './CharacterCatalog';
+import { CharacterDetailsPanel } from './CharacterDetailsPanel';
 import styles from './CharactersPage.module.css';
-
-interface CharacterDetailsPanelProps {
-  isLoading: boolean;
-  outlet: ReactNode;
-  onClose: () => void;
-}
-
-function CharacterDetailsPanel({ isLoading, outlet, onClose }: CharacterDetailsPanelProps) {
-  return (
-    <aside className={styles.details} aria-label="Character details">
-      <button
-        type="button"
-        className={styles.backdrop}
-        aria-label="Close character details"
-        onClick={onClose}
-      />
-
-      <div className={styles.detailsContent}>{isLoading ? <LoadingSpinner /> : outlet}</div>
-    </aside>
-  );
-}
 
 function CharactersPage() {
   const data = useLoaderData<typeof charactersLoader>();
@@ -54,15 +33,16 @@ function CharactersPage() {
         <p className={styles.description}>{data.info.count.toLocaleString()} characters</p>
       </header>
 
+      <CharacterSearch search={data.search} />
+
       <div className={`${styles.resultsLayout}${hasDetails ? ` ${styles.withDetails}` : ''}`}>
         <div className={styles.catalog}>
-          <div className={styles.grid}>
-            {data.results.map((character) => (
-              <CharacterCard key={character.id} character={character} />
-            ))}
-          </div>
-
-          <Pagination currentPage={data.currentPage} totalPages={data.info.pages} />
+          <CharacterCatalog
+            characters={data.results}
+            search={data.search}
+            currentPage={data.currentPage}
+            totalPages={data.info.pages}
+          />
         </div>
 
         {hasDetails && (
