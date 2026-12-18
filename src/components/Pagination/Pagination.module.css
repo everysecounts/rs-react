@@ -29,6 +29,8 @@
 
 .control {
   font-size: 1.35rem;
+  line-height: 1;
+  padding: 0 10px 3px;
 }
 
 .active {

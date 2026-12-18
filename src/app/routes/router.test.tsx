@@ -21,12 +21,20 @@ function matchesRoute(path: string, routePath: string) {
 }
 
 describe('App routing', () => {
-  it('matches the characters route at /', () => {
-    expect(matchesRoute('/', 'index')).toBe(true);
+  it('matches the catalog route at /', () => {
+    expect(matchesRoute('/', '/')).toBe(true);
   });
 
-  it('matches the character details route', () => {
-    expect(matchesRoute('/character/42', 'character/:id')).toBe(true);
+  it('matches the character details route nested under the catalog', () => {
+    const router = createRouter('/character/42?page=2');
+    const matches = router.state.matches;
+
+    expect(matches).toHaveLength(3);
+    expect(matches[1].route.children?.some((route) => route.path === 'character/:id')).toBe(true);
+    expect(matches[2].route.path).toBe('character/:id');
+    expect(router.state.location.search).toBe('?page=2');
+
+    router.dispose();
   });
 
   it('matches the About route', () => {

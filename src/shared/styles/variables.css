@@ -8,4 +8,5 @@
   --color-text: #d4e1df;
   --color-muted: #829493;
   --color-border: rgba(130, 148, 147, 0.2);
+  --shadow-accent-glow: 0 0 12px rgb(46 204 113 / 12%), 0 0 28px rgb(46 204 113 / 8%);
 }

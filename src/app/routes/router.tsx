@@ -14,8 +14,14 @@ const routes = [
     Component: App,
     ErrorBoundary: RouteError,
     children: [
-      { index: true, Component: CharactersPage, loader: charactersLoader },
-      { path: 'character/:id', Component: CharacterDetailsPage, loader: characterLoader },
+      {
+        path: '/',
+        Component: CharactersPage,
+        loader: charactersLoader,
+        children: [
+          { path: 'character/:id', Component: CharacterDetailsPage, loader: characterLoader },
+        ],
+      },
       { path: 'about', Component: AboutPage },
     ],
   },

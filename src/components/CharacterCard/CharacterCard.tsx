@@ -8,7 +8,9 @@ interface CharacterCardProps {
 
 function CharacterCard({ character }: CharacterCardProps) {
   const location = useLocation();
-  const returnTo = `${location.pathname}${location.search}${location.hash}`;
+  // Character routes are nested under the catalog, so closing any detail
+  // must return to the catalog rather than to the previously opened detail.
+  const returnTo = `/${location.search}${location.hash}`;
   const statusClass =
     character.status.toLowerCase() === 'alive'
       ? styles.alive
@@ -20,7 +22,7 @@ function CharacterCard({ character }: CharacterCardProps) {
     <article className={styles.card}>
       <Link
         className={styles.link}
-        to={`/character/${character.id}`}
+        to={{ pathname: `/character/${character.id}`, search: location.search }}
         state={{ from: returnTo }}
         aria-label={`View ${character.name}`}
       >

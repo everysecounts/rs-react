@@ -54,8 +54,17 @@ function Header() {
 
         <nav aria-label="Main navigation" className={styles.navigation}>
           <NavLink
-            className={({ isActive }) => getNavLinkClassName(isActive)}
+            className={() =>
+              getNavLinkClassName(
+                location.pathname === '/' || location.pathname.startsWith('/character/'),
+              )
+            }
             to={previousCharactersPage}
+            onClick={(event) => {
+              if (location.pathname === '/' || location.pathname.startsWith('/character/')) {
+                event.preventDefault();
+              }
+            }}
             end
           >
             Characters
