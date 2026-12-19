@@ -1,8 +1,9 @@
 .page {
   display: grid;
-  gap: 14px;
+  justify-items: center;
+  gap: 18px;
   max-width: 720px;
-  margin: 8vh auto;
+  margin: clamp(40px, 8vh, 100px) auto;
   text-align: center;
 }
 
@@ -15,5 +16,45 @@
 }
 
 .page h1 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--color-text);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+}
+
+.page p {
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.page a:not(.backButton) {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.backButton:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }

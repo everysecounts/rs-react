@@ -5,12 +5,16 @@ import styles from './NotFoundPage.module.css';
 function NotFoundPage() {
   return (
     <>
-      <title>404 - Not Found</title>
+      <title>404 - Page Not Found</title>
 
-      <main className={styles.page}>
-        <h1>Page not found</h1>
+      <main className={styles.page} aria-labelledby="not-found-title">
+        <p className={styles.code}>404</p>
+        <h1 id="not-found-title">Page Not Found</h1>
+        <p className={styles.message}>
+          The page you are looking for doesn&apos;t exist or may have been moved.
+        </p>
         <Link className={styles.button} to="/?page=1">
-          Return to Home
+          Back to Characters
         </Link>
       </main>
     </>
