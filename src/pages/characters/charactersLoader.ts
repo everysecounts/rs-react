@@ -1,5 +1,14 @@
 import { redirect, type LoaderFunctionArgs } from 'react-router';
-import { ApiError, getCharacters } from '@/shared/api/characters';
+import { getCharacters } from '@/shared/api/characters';
+
+function isNotFoundApiError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'status' in error &&
+    (error as { status: unknown }).status === 404
+  );
+}
 
 async function charactersLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -31,7 +40,7 @@ async function charactersLoader({ request }: LoaderFunctionArgs) {
 
     return { ...data, currentPage: page, search };
   } catch (error) {
-    if (error instanceof ApiError && error.status === 404 && search && page === 1) {
+    if (isNotFoundApiError(error) && search && page === 1) {
       return {
         info: { count: 0, pages: 0, next: null, prev: null },
         results: [],

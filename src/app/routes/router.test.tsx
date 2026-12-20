@@ -1,9 +1,26 @@
-import { createMemoryRouter } from 'react-router';
+import { createMemoryRouter, type RouteObject } from 'react-router';
 
 import { routes } from './router';
 
+function withoutLoaders(routeList: RouteObject[]): RouteObject[] {
+  return routeList.map((route) => {
+    if (route.index) {
+      return {
+        ...route,
+        loader: undefined,
+      };
+    }
+
+    return {
+      ...route,
+      loader: undefined,
+      children: route.children ? withoutLoaders(route.children) : undefined,
+    };
+  });
+}
+
 function createRouter(path: string) {
-  return createMemoryRouter(routes, {
+  return createMemoryRouter(withoutLoaders(routes), {
     initialEntries: [path],
   });
 }

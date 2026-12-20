@@ -89,7 +89,10 @@ async function request<T>(url: string, cacheKey: string, signal?: AbortSignal): 
   try {
     response = await fetch(url, { signal });
   } catch (error) {
-    if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) {
+    const isAbortError =
+      typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError';
+
+    if (signal?.aborted || isAbortError) {
       throw error;
     }
     throw new Error('Unable to connect to the Rick and Morty API.', { cause: error });

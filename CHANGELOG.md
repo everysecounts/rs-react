@@ -59,3 +59,18 @@
 - **Concepts explained:** Разобраны сохранение состояния навигации и обработка неизвестных маршрутов.
 - **Skills used:** `/log-decision`, `/review`.
 - **TODO:** Проверить тесты, завершить оставшиеся фичи, запустить coverage, выполнить деплой и создать PR.
+
+## 2026-12-20 — Feature completion: unit and E2E tests, API robustness
+
+- **Done:** Добавлен E2E-тест `e2e/catalog.spec.ts` с четырьмя сценариями: пагинация каталога с сохранением страницы в URL, открытие и закрытие детальной панели персонажа, поиск с отражением запроса в URL, страница 404 с кнопкой возврата. Обновлён `e2e/example.spec.ts` (заголовок каталога). Добавлены unit-тесты для компонентов (`CharacterCard`, `CharacterSearch`, `Header`, `Pagination`, `RouteError`, `CharacterCatalog`, `CharacterDetailsPanel`, `CharactersPage`), страниц (`CharacterDetailsPage`), API (`characters.test.ts`, `characterLoader.test.ts`), хука (`useMobileScrollLock.test.tsx`) и роутера (`router.test.tsx`). Обновлены `App.test.tsx` (проверки заголовков документов) и `router.test.tsx` (тесты без loaders). В `charactersLoader.ts` заменена проверка `instanceof ApiError` на более устойчивую проверку `isNotFoundApiError`. В `characters.ts` добавлена безопасная проверка `AbortError` через свойство `name`.
+- **Options considered:**
+  - Организация unit-тестов по отдельным компонентам и функциональным областям или объединение проверок в крупные файлы.
+  - Использование реальных API-запросов в E2E или перехват запросов средствами Playwright.
+  - Проверка ошибок через `instanceof` или проверка их свойств.
+- **Decision & justification:**
+  - Тесты организованы по функциональным областям, чтобы упростить поддержку и локализацию ошибок.
+  - Для E2E используется перехват API-запросов, чтобы тесты не зависели от доступности внешнего сервиса.
+  - Обработка `ApiError` и `AbortError` сделана устойчивее к различиям объектов ошибок между окружениями.
+- **Concepts explained:** Unit-тестирование, компонентное тестирование, E2E-тестирование, API mocking, обработка сетевых ошибок и отмена запросов.
+- **Skills used:** `/log-decision`, `/review`
+- **TODO:** Выполнить полный цикл проверок (`lint`, `format`, `test`, `coverage`, `e2e`, `build`), создать PR в ветку `routing` и добавить ссылку на развёрнутое приложение в описание PR.
