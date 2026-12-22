@@ -1,0 +1,102 @@
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.link {
+  display: grid;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.imageWrap {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--color-surface-secondary);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.name {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.status {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+}
+
+.alive {
+  background: #61c554;
+}
+
+.dead {
+  background: #e05a65;
+}
+
+.unknown {
+  background: #9aa5a5;
+}
+
+.location {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.value {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+  }
+}
