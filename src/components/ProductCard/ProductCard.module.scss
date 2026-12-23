@@ -6,17 +6,29 @@
 }
 
 .image {
-  aspect-ratio: 1.15;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
   background: var(--color-surface-secondary);
-  color: var(--color-accent);
-  font-size: 42px;
-  font-weight: 750;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .content {
   padding: 17px;
+}
+
+.category {
+  margin-bottom: 8px;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .content h2 {
@@ -24,11 +36,23 @@
   font-size: 16px;
 }
 
+.description {
+  min-height: 60px;
+  margin: 10px 0 16px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-weight: 700;
+  gap: 12px;
+}
+
+.price {
+  font-weight: 750;
 }
 
 .footer button {
@@ -41,7 +65,6 @@
   font-size: 12px;
 }
 
-.footer button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
+.footer button:hover {
+  filter: brightness(1.08);
 }

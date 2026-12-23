@@ -1,8 +1,10 @@
+import { useShopStore } from '@/store';
 import { ProductCard } from '@/components/ProductCard';
 import styles from './ProductList.module.scss';
 
 function ProductList() {
-  const products: string[] = [];
+  const products = useShopStore((state) => state.products);
+  const addToCart = useShopStore((state) => state.addToCart);
 
   if (products.length === 0) {
     return <p className={styles.empty}>No products available.</p>;
@@ -10,8 +12,8 @@ function ProductList() {
 
   return (
     <div className={styles.grid} aria-label="Product list">
-      {products.map((title, index) => (
-        <ProductCard key={title} title={title} number={index + 1} />
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
       ))}
     </div>
   );

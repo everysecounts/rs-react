@@ -1,21 +1,24 @@
+import type { Product } from '@/types';
 import styles from './ProductCard.module.scss';
 
 interface ProductCardProps {
-  title: string;
-  number: number;
+  product: Product;
+  onAddToCart: (productId: Product['id']) => void;
 }
 
-function ProductCard({ title, number }: ProductCardProps) {
+function ProductCard({ product, onAddToCart }: ProductCardProps) {
   return (
     <article className={styles.card}>
-      <div className={styles.image} aria-hidden="true">
-        <span>{String(number).padStart(2, '0')}</span>
+      <div className={styles.image}>
+        <img src={`${import.meta.env.BASE_URL}${product.image}`} alt={product.imageAlt} />
       </div>
       <div className={styles.content}>
-        <h2>{title}</h2>
+        <p className={styles.category}>{product.category}</p>
+        <h2>{product.title}</h2>
+        <p className={styles.description}>{product.description}</p>
         <div className={styles.footer}>
-          <span>—</span>
-          <button type="button" disabled>
+          <span className={styles.price}>${product.price.toFixed(2)}</span>
+          <button type="button" onClick={() => onAddToCart(product.id)}>
             Add to cart
           </button>
         </div>
