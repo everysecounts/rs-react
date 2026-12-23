@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light;
+  --color-background: #f5f8f7;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #edf3f1;
+  --color-text: #202b2a;
+  --color-muted: #7d8986;
+  --color-border: #e5ece9;
+  --color-accent: #159f8d;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #151d1c;
+  --color-surface: #1d2826;
+  --color-surface-secondary: #263431;
+  --color-text: #edf5f2;
+  --color-muted: #a0b0aa;
+  --color-border: #344440;
+  --color-accent: #43c7b1;
+}

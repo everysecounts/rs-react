@@ -1,0 +1,18 @@
+.page {
+  max-width: 680px;
+}
+.page h1 {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.045em;
+}
+.page p:last-child {
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}

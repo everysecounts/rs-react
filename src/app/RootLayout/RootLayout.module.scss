@@ -1,0 +1,16 @@
+.appShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  padding: 48px 0 64px;
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 32px 0 48px;
+  }
+}

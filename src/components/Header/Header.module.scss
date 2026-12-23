@@ -1,0 +1,87 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.container {
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.logo,
+.navigation,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  gap: 10px;
+  color: var(--color-text);
+  font-size: 19px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: var(--color-accent);
+}
+
+.navigation {
+  gap: 28px;
+  flex: 1;
+}
+
+.navLink,
+.cartLink {
+  color: var(--color-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navLink:hover,
+.navLink.active,
+.cartLink:hover {
+  color: var(--color-accent);
+}
+
+.actions {
+  gap: 20px;
+}
+
+.cartLink {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .container {
+    min-height: 68px;
+    gap: 18px;
+  }
+
+  .navigation {
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 0;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}
