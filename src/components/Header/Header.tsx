@@ -11,7 +11,7 @@ function Header() {
       <div className={`container ${styles.container}`}>
         <NavLink className={styles.logo} to="/" aria-label="Mini-shop home">
           <span className={styles.logoMark}>M</span>
-          <span>mini-shop</span>
+          <span className={styles.logoText}>mini-shop</span>
         </NavLink>
 
         <nav className={styles.navigation} aria-label="Main navigation">

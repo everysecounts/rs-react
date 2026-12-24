@@ -1,4 +1,7 @@
 .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 18px;
@@ -12,13 +15,16 @@
 }
 
 .image img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
 }
 
 .content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 17px;
 }
 
@@ -49,6 +55,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: auto;
 }
 
 .price {
@@ -63,6 +70,7 @@
   background: var(--color-accent);
   font: inherit;
   font-size: 12px;
+  cursor: pointer;
 }
 
 .footer button:hover {
