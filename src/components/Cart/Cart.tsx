@@ -1,15 +1,19 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { CartItem } from './CartItem';
-import styles from './Cart.module.scss';
 import {
-  useShopStore,
   selectCartItemCount,
   selectCartItemsWithProducts,
   selectCartTotal,
+  useShopStore,
 } from '@/store';
+import { CartItem } from './CartItem';
+import { CartSummary } from './CartSummary';
+import { OrderConfirmationModal } from './OrderConfirmationModal';
+import { useBodyScrollLock } from './useBodyScrollLock';
+import styles from './Cart.module.scss';
 
 function Cart() {
+  const [isOrderConfirmed, setIsOrderConfirmed] = useState(false);
   const products = useShopStore((state) => state.products);
   const cartItems = useShopStore((state) => state.cartItems);
   const updateQuantity = useShopStore((state) => state.updateQuantity);
@@ -20,6 +24,8 @@ function Cart() {
     () => selectCartItemsWithProducts({ products, cartItems }),
     [products, cartItems],
   );
+
+  useBodyScrollLock(isOrderConfirmed);
 
   if (items.length === 0) {
     return (
@@ -45,17 +51,12 @@ function Cart() {
           />
         ))}
       </div>
-
-      <aside className={styles.summary} aria-label="Cart summary">
-        <div className={styles.summaryRow}>
-          <span>Items</span>
-          <strong>{itemCount}</strong>
-        </div>
-        <div className={styles.summaryTotal}>
-          <span>Total</span>
-          <strong>${total.toFixed(2)}</strong>
-        </div>
-      </aside>
+      <CartSummary
+        itemCount={itemCount}
+        total={total}
+        onPlaceOrder={() => setIsOrderConfirmed(true)}
+      />
+      {isOrderConfirmed && <OrderConfirmationModal onClose={() => setIsOrderConfirmed(false)} />}
     </section>
   );
 }

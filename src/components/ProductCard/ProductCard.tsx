@@ -3,10 +3,14 @@ import styles from './ProductCard.module.scss';
 
 interface ProductCardProps {
   product: Product;
+  quantity: number;
   onAddToCart: (productId: Product['id']) => void;
+  onQuantityChange: (productId: Product['id'], quantity: number) => void;
 }
 
-function ProductCard({ product, onAddToCart }: ProductCardProps) {
+function ProductCard({ product, quantity, onAddToCart, onQuantityChange }: ProductCardProps) {
+  const isInCart = quantity > 0;
+
   return (
     <article className={styles.card}>
       <div className={styles.image}>
@@ -18,9 +22,33 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
         <p className={styles.description}>{product.description}</p>
         <div className={styles.footer}>
           <span className={styles.price}>${product.price.toFixed(2)}</span>
-          <button type="button" onClick={() => onAddToCart(product.id)}>
-            Add to cart
-          </button>
+          {isInCart ? (
+            <div className={styles.quantity} aria-label={`Quantity of ${product.title}`}>
+              <button
+                type="button"
+                aria-label={`Decrease quantity of ${product.title}`}
+                onClick={() => onQuantityChange(product.id, quantity - 1)}
+              >
+                −
+              </button>
+              <span aria-live="polite">{quantity}</span>
+              <button
+                type="button"
+                aria-label={`Increase quantity of ${product.title}`}
+                onClick={() => onQuantityChange(product.id, quantity + 1)}
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <button
+              className={styles.addButton}
+              type="button"
+              onClick={() => onAddToCart(product.id)}
+            >
+              Add to cart
+            </button>
+          )}
         </div>
       </div>
     </article>

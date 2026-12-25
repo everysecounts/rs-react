@@ -1,11 +1,9 @@
 import { NavLink } from 'react-router';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { useShopStore, selectCartItemCount } from '@/store';
+import { CartFlyout } from '@/components/Cart/CartFlyout';
 import styles from './Header.module.scss';
 
 function Header() {
-  const cartItemCount = useShopStore(selectCartItemCount);
-
   return (
     <header className={styles.header}>
       <div className={`container ${styles.container}`}>
@@ -31,10 +29,8 @@ function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <NavLink className={styles.cartLink} to="/cart" aria-label="Shopping cart">
-            Cart ({cartItemCount})
-          </NavLink>
           <ThemeToggle />
+          <CartFlyout />
         </div>
       </div>
     </header>

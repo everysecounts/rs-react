@@ -100,3 +100,33 @@ describe('Cart interactions', () => {
     expect(screen.getByText('Your cart is empty.')).toBeInTheDocument();
   });
 });
+
+describe('Cart order confirmation', () => {
+  it('opens the order confirmation modal after placing an order', () => {
+    useShopStore.setState({ cartItems: [{ productId: firstProduct.id, quantity: 1 }] });
+    renderCart();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+
+    expect(screen.getByRole('dialog', { name: 'Order placed' })).toBeInTheDocument();
+    expect(screen.getByText('Your order has been successfully placed.')).toBeInTheDocument();
+  });
+
+  it('closes the order confirmation when the close button is clicked', () => {
+    useShopStore.setState({ cartItems: [{ productId: firstProduct.id, quantity: 1 }] });
+    renderCart();
+    fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close order confirmation dialog' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('closes the order confirmation when the backdrop is clicked', () => {
+    useShopStore.setState({ cartItems: [{ productId: firstProduct.id, quantity: 1 }] });
+    renderCart();
+    fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close order confirmation' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
