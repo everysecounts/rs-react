@@ -65,3 +65,13 @@
 - **Skills used:** `/log-decision`, `/review`.
 - **Status:** Persistence реализован.
 - **TODO:** Реализовать Theme Context и переключение темы, подготовить rationale для Feature 6, деплой, PR, дополнить E2E-тесты.
+
+## 2026-12-25 — Theme Context & Persistence
+
+- **Did:** Реализован `ThemeProvider` на React Context API и хук `useTheme`. Добавлен `ThemeToggle` в общий layout, переключение light/dark theme и применение темы через `data-theme`. Настроено сохранение и восстановление темы из `localStorage` (`mini-shop-theme`). Добавлены тесты темы и её persistence.
+- **Options considered:** Context или Zustand; хранение темы только в состоянии React или сохранение в `localStorage`.
+- **Decision & justification:** Context используется для глобальной UI-настройки темы, Zustand — для каталога и корзины. `localStorage` сохраняет выбор между перезагрузками приложения.
+- **Concepts explained:** React Context, Provider, custom hooks, `useEffect`, `localStorage`, тестирование компонентов с Context.
+- **Skills used:** `/review`, `/log-decision`.
+- **Status:** Theme Context, переключение темы и сохранение настроек реализованы.
+- **TODO:** Подготовить rationale для Feature 6, деплой, PR, дополнить E2E-тесты.

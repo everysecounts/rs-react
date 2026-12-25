@@ -74,7 +74,7 @@
 .addButton {
   padding: 0 10px;
   border: 0;
-  color: white;
+  color: var(--color-accent-contrast);
   background: var(--color-accent);
   font: inherit;
   font-size: 12px;
@@ -110,7 +110,7 @@
 }
 
 .quantity button:hover {
-  color: white;
+  color: var(--color-accent-contrast);
   background: var(--color-accent);
 }
 

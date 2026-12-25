@@ -36,7 +36,7 @@
   display: grid;
   place-items: center;
   border-radius: clamp(9px, 0.76vw, 11px);
-  color: white;
+  color: var(--color-accent-contrast);
   background: var(--color-accent);
   font-size: clamp(16px, 1.25vw, 18px);
 }
