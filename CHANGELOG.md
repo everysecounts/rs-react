@@ -55,3 +55,13 @@
 - **Skills used:** `/log-decision`, `/review`.
 - **Status:** Основной функционал корзины и дополнительный UI реализованы. Подтверждение заказа демонстрационное, без реальной отправки и оплаты.
 - **TODO:** Реализовать persistence через `localStorage`, Theme Context и Playwright E2E; подготовить rationale Feature 6, деплой и PR.
+
+## 2026-12-25 — Cart Persistence
+
+- **Did:** Подключён middleware `persist` из Zustand для сохранения корзины в `localStorage`. Реализовано автоматическое восстановление `cartItems` при повторной загрузке приложения. С помощью `partialize` ограничен сохраняемый набор данных: каталог товаров и функции Store не сохраняются. Добавлены unit-тесты для проверки сохранения товаров, изменения количества и восстановления состояния.
+- **Options considered:** Ручная синхронизация состояния с `localStorage` или использование Zustand `persist`; сохранение всего Store или только необходимых данных.
+- **Decision & justification:** Выбран Zustand `persist`, поскольку он предоставляет встроенный механизм синхронизации состояния с хранилищем. Через `partialize` сохраняется только `cartItems`, что исключает ненужное дублирование каталога и попытки сериализации функций.
+- **Concepts explained:** Zustand middleware, `persist`, `partialize`, сериализация состояния, `localStorage`, восстановление состояния.
+- **Skills used:** `/log-decision`, `/review`.
+- **Status:** Persistence реализован.
+- **TODO:** Реализовать Theme Context и переключение темы, подготовить rationale для Feature 6, деплой, PR, дополнить E2E-тесты.

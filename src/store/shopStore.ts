@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { products } from './products';
 import type { CartItem, Product } from '@/types';
 
@@ -11,41 +12,55 @@ interface ShopState {
   clearCart: () => void;
 }
 
-const useShopStore = create<ShopState>((set) => ({
-  products,
-  cartItems: [],
-  addToCart: (productId) =>
-    set((state) => {
-      if (!state.products.some((product) => product.id === productId)) {
-        return state;
-      }
+interface PersistedShopState {
+  cartItems: CartItem[];
+}
 
-      const existingItem = state.cartItems.find((item) => item.productId === productId);
+const CART_STORAGE_KEY = 'mini-shop-cart';
 
-      if (existingItem) {
-        return {
-          cartItems: state.cartItems.map((item) =>
-            item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
-          ),
-        };
-      }
+const useShopStore = create<ShopState>()(
+  persist(
+    (set) => ({
+      products,
+      cartItems: [],
+      addToCart: (productId) =>
+        set((state) => {
+          if (!state.products.some((product) => product.id === productId)) {
+            return state;
+          }
 
-      return { cartItems: [...state.cartItems, { productId, quantity: 1 }] };
+          const existingItem = state.cartItems.find((item) => item.productId === productId);
+
+          if (existingItem) {
+            return {
+              cartItems: state.cartItems.map((item) =>
+                item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
+              ),
+            };
+          }
+
+          return { cartItems: [...state.cartItems, { productId, quantity: 1 }] };
+        }),
+      removeFromCart: (productId) =>
+        set((state) => ({
+          cartItems: state.cartItems.filter((item) => item.productId !== productId),
+        })),
+      updateQuantity: (productId, quantity) =>
+        set((state) => ({
+          cartItems:
+            quantity <= 0
+              ? state.cartItems.filter((item) => item.productId !== productId)
+              : state.cartItems.map((item) =>
+                  item.productId === productId ? { ...item, quantity } : item,
+                ),
+        })),
+      clearCart: () => set({ cartItems: [] }),
     }),
-  removeFromCart: (productId) =>
-    set((state) => ({
-      cartItems: state.cartItems.filter((item) => item.productId !== productId),
-    })),
-  updateQuantity: (productId, quantity) =>
-    set((state) => ({
-      cartItems:
-        quantity <= 0
-          ? state.cartItems.filter((item) => item.productId !== productId)
-          : state.cartItems.map((item) =>
-              item.productId === productId ? { ...item, quantity } : item,
-            ),
-    })),
-  clearCart: () => set({ cartItems: [] }),
-}));
+    {
+      name: CART_STORAGE_KEY,
+      partialize: (state): PersistedShopState => ({ cartItems: state.cartItems }),
+    },
+  ),
+);
 
 export { useShopStore };

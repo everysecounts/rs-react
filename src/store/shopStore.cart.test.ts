@@ -6,7 +6,9 @@ const firstProductId = products[0].id;
 const secondProductId = products[1].id;
 
 const resetCart = () => {
+  localStorage.clear();
   useShopStore.setState({ cartItems: [] });
+  localStorage.clear();
 };
 
 beforeEach(resetCart);
@@ -105,5 +107,56 @@ describe('clearing cart', () => {
     clearCart();
 
     expect(useShopStore.getState().cartItems).toEqual([]);
+  });
+});
+
+describe('cart persistence', () => {
+  it('persists cart items after adding a product', () => {
+    useShopStore.getState().addToCart(firstProductId);
+
+    const storedValue = localStorage.getItem('mini-shop-cart');
+
+    expect(storedValue).not.toBeNull();
+    expect(JSON.parse(storedValue ?? '{}')).toEqual({
+      state: { cartItems: [{ productId: firstProductId, quantity: 1 }] },
+      version: 0,
+    });
+  });
+
+  it('persists quantity changes', () => {
+    const { addToCart, updateQuantity } = useShopStore.getState();
+
+    addToCart(firstProductId);
+    updateQuantity(firstProductId, 3);
+
+    const storedValue = localStorage.getItem('mini-shop-cart');
+    const persistedState = JSON.parse(storedValue ?? '{}');
+
+    expect(persistedState.state.cartItems).toEqual([{ productId: firstProductId, quantity: 3 }]);
+  });
+});
+
+describe('cart rehydration', () => {
+  it('restores cart items from localStorage', async () => {
+    useShopStore.setState({ cartItems: [] });
+    localStorage.setItem(
+      'mini-shop-cart',
+      JSON.stringify({
+        state: { cartItems: [{ productId: firstProductId, quantity: 4 }] },
+        version: 0,
+      }),
+    );
+    await useShopStore.persist.rehydrate();
+
+    expect(useShopStore.getState().cartItems).toEqual([{ productId: firstProductId, quantity: 4 }]);
+  });
+
+  it('does not persist the product catalog or store actions', () => {
+    useShopStore.getState().addToCart(firstProductId);
+
+    const storedValue = localStorage.getItem('mini-shop-cart');
+    const persistedState = JSON.parse(storedValue ?? '{}');
+
+    expect(Object.keys(persistedState.state)).toEqual(['cartItems']);
   });
 });
