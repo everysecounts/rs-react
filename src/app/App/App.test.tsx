@@ -23,7 +23,7 @@ describe('App routing', () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole('heading', { name: 'About mini-shop' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Mini-shop' })).toBeInTheDocument();
   });
 
   it('renders the cart page', () => {
