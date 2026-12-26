@@ -75,3 +75,13 @@
 - **Skills used:** `/review`, `/log-decision`.
 - **Status:** Theme Context, переключение темы и сохранение настроек реализованы.
 - **TODO:** Подготовить rationale для Feature 6, деплой, PR, дополнить E2E-тесты.
+
+## 2026-12-26 — About & Not Found Pages
+
+- **Did:** Переработана страница About на основе предыдущего задания Routing: перенесены структура и содержание, адаптированы тексты, стили и оформление ссылок под Mini-shop. Контент выровнен по левому краю, кнопка возврата оформлена в стиле кнопок корзины. Для внешних ссылок добавлены `noopener noreferrer`. На странице 404 убран Header, остальное содержимое сохранено.
+- **Options considered:** Повторное использование структуры About из Routing с адаптацией под текущий дизайн; общий layout для страницы 404 или отдельный маршрут без Header.
+- **Decision & justification:** Повторно использована структура About, чтобы сохранить знакомую организацию страницы. Для 404 выбран отдельный маршрут, чтобы исключить Header, не затрагивая остальные элементы страницы.
+- **Concepts explained:** Reusing existing implementation, shared layout, nested routes, external link security, SCSS Modules.
+- **Skills used:** `/log-decision`.
+- **Status:** About и 404 обновлены, оформление адаптировано под Mini-shop.
+- **TODO:** Проверить отображение в light/dark themes, выполнить тесты, дополнить E2E, подготовить деплой и PR.

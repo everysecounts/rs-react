@@ -37,7 +37,7 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: 'Shopping cart' })).toBeInTheDocument();
   });
 
-  it('renders the not found page for unknown routes', () => {
+  it('renders the complete not found page without the header', () => {
     const router = createMemoryRouter(routes, { initialEntries: ['/unknown'] });
     render(
       <ThemeProvider>
@@ -45,6 +45,10 @@ describe('App routing', () => {
       </ThemeProvider>,
     );
 
+    expect(screen.getByText('404')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.getByText('The page you are looking for does not exist.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to shop' })).toBeInTheDocument();
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
   });
 });

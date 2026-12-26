@@ -7,15 +7,14 @@ import { ShopPage } from '@/pages/ShopPage';
 
 const routes: RouteObject[] = [
   {
-    path: '/',
     element: <RootLayout />,
     children: [
       { index: true, element: <ShopPage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'cart', element: <CartPage /> },
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
+  { path: '*', element: <NotFoundPage /> },
 ];
 
 const router = createBrowserRouter(routes);
