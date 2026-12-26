@@ -9,7 +9,6 @@ import {
 import { CartItem } from './CartItem';
 import { CartSummary } from './CartSummary';
 import { OrderConfirmationModal } from './OrderConfirmationModal';
-import { useBodyScrollLock } from './useBodyScrollLock';
 import styles from './Cart.module.scss';
 
 function Cart() {
@@ -24,8 +23,6 @@ function Cart() {
     () => selectCartItemsWithProducts({ products, cartItems }),
     [products, cartItems],
   );
-
-  useBodyScrollLock(isOrderConfirmed);
 
   if (items.length === 0) {
     return (
