@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Mushroom Table Lamp",
+    "description": "A soft ambient lamp with a sculptural silhouette and warm diffused light.",
+    "price": 64.9,
+    "category": "lighting",
+    "image": "images/products/mushroom-lamp.webp",
+    "imageAlt": "Cream mushroom-shaped table lamp with an aqua base"
+  },
+  {
+    "id": 2,
+    "title": "Everyday Bottle",
+    "description": "A reusable insulated bottle in a calm aqua finish, ready for everyday use.",
+    "price": 28.5,
+    "category": "drinkware",
+    "image": "images/products/aqua-bottle.webp",
+    "imageAlt": "Matte aqua reusable bottle with a loop cap"
+  },
+  {
+    "id": 3,
+    "title": "Minimal Digital Clock",
+    "description": "A compact bedside clock with a clean display and rounded matte casing.",
+    "price": 39,
+    "category": "tech",
+    "image": "images/products/digital-clock.webp",
+    "imageAlt": "Minimal cream digital clock with a black display"
+  },
+  {
+    "id": 4,
+    "title": "Soft Woven Throw",
+    "description": "A textured woven throw with a relaxed drape and soft neutral tone.",
+    "price": 52,
+    "category": "home",
+    "image": "images/products/woven-throw.webp",
+    "imageAlt": "Folded beige woven throw blanket with fringe"
+  },
+  {
+    "id": 5,
+    "title": "Studio Wireless Headphones",
+    "description": "Comfortable over-ear headphones with a simple, understated design.",
+    "price": 89.9,
+    "category": "tech",
+    "image": "images/products/wireless-headphones.webp",
+    "imageAlt": "Cream over-ear wireless headphones"
+  },
+  {
+    "id": 6,
+    "title": "Ceramic Planter",
+    "description": "A speckled ceramic planter with a subtle aqua accent and a leafy green plant.",
+    "price": 34.5,
+    "category": "plants",
+    "image": "images/products/ceramic-planter.webp",
+    "imageAlt": "Green houseplant in a cream ceramic pot with an aqua base"
+  }
+]

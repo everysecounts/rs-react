@@ -1,0 +1,83 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.container {
+  min-height: clamp(64px, 5.28vw, 76px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3.33vw, 48px);
+}
+
+.logo,
+.navigation,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  flex: 0 0 auto;
+  gap: clamp(8px, 0.7vw, 10px);
+  color: var(--color-text);
+  font-size: clamp(16px, 1.32vw, 19px);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.logoMark {
+  width: clamp(30px, 2.36vw, 34px);
+  height: clamp(30px, 2.36vw, 34px);
+  display: grid;
+  place-items: center;
+  border-radius: clamp(9px, 0.76vw, 11px);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+
+.logoText {
+  white-space: nowrap;
+}
+
+.navigation {
+  flex: 1 1 auto;
+  gap: clamp(12px, 1.95vw, 28px);
+  min-width: 0;
+}
+
+.navLink,
+.cartLink {
+  color: var(--color-muted);
+  font-size: clamp(12px, 0.98vw, 14px);
+  text-decoration: none;
+  transition: color 160ms ease;
+  white-space: nowrap;
+}
+
+.navLink:hover,
+.navLink.active,
+.cartLink:hover {
+  color: var(--color-accent);
+}
+
+.actions {
+  flex: 0 0 auto;
+  gap: clamp(10px, 1.39vw, 20px);
+}
+
+.cartLink {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .logoText {
+    display: none;
+  }
+}
